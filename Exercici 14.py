@@ -1,49 +1,80 @@
-def sumar(a,b):
-    return a+b
-def restar(a,b):
-    return a-b
-def multiplicar(a,b):
-    return a*b
-def dividir(a,b):
-    return a/b
+def menu_principal():
+opcio=0
+while opcio<1 or opcio>4:
+opcio = int(input(""" Elegeixi una opció:
+1. Calculadora decimal
+2. Calculadora real(floats)
+3. Canvis de base
+4. Sortir \n"""))
+if opcio>0 and opcio<5:
+return opcio
+else:
+print("L'opcio seleccionada no és correcte, torni-ho a provar!!\n")
+def menu_calculadora():
+opcio=0
+while opcio<1 or opcio>5:
+opcio=int(input("""Elegeixi una opció:
+1. Suma
+2. Resta
+3. Multiplicació
+4. Divisió
+5. Sortir
+"""))
+if opcio>0 and opcio<6:
+return opcio
+else:
+print("L'opcio seleccionada no és correcte, torni-ho a provar!!\n")
 
-def canviar_base(numero, base_destí):
-    decimal = int(valor, base_origen)
-    
-if base_destí == 2:
-    return bin(decimal)[2:]
-elif base destí == 8:
-    return oct(decimal)[8:]
-elif base destí == 10:
-    return str(decimal)[10:]
-elif base destí == 16:
-    return hex(decimal)[16:].upper()
+def calculadora(opcio, conjunt):
+if conjunt==1:
+a = int(input("Introdueixi el primer número: "))
+b = int(input("Introdueixi el segon número: "))
+else:
+a = float(input("Introdueixi el primer número: "))
+b = float(input("Introdueixi el segon número: "))
+match(opcio):
+case 1:
+#Suma
+print("Estic fent la suma! \n")
+c = a + b
+print("El resultat de sumar {} + {} és {}".format(a, b, c))
+case 2:
+#Resta
+print("Estic fent la resta! \n")
+c = a - b
+print("El resultat de restar {} - {} és {}".format(a, b, c))
+case 3:
+# Multiplicacio
+print("Estic fent la multiplicació! \n")
+c = a * b
+print("El resultat de multiplicar {} * {} és {}".format(a, b, c))
+case 4:
+# Divisió
+print("Estic fent la divisió! \n")
+c = a // b
+print("El resultat de dividir {} / {} és {}".format(a, b, c))
+case _:
+print("Gràcies, fins aviat! \n")
 
-print("=== CALCULADORA BÀSICA ===")
-print("1. Sumar")
-print("2.Restar")
-print("3.Multiplicar")
-print("4.Dividir")
-print("5.Canviar de Base")
+def canvis_de_base():
+print("Calculadora de canvis de base: ")
 
-opcio = input("Tria una opció (1-4): ")
-
-num1 = float(input("Introdueix el primer número: "))
-num2 = float(input("Introdueix el primer número: "))
-
-if opcio == "1":
-    print(f"Resultat: {sumar (num1, num2)}")
-if opcio == "2":
-    print(f"Resultat: {restar (num1, num2)}")
-if opcio == "3":
-    print(f"Resultat: {multiplicar (num1, num2)}")
-if opcio == "4":
-    print(f"Resultat: {dividir (num1, num2)}")
-if opcio == "5":
-    valor = input("Introdueix el número:")
-    base_origen = int(input("Base d'origen (2, 8, 10, 16): "))
-    base_desti = int(input("Base de destí (2, 8, 10, 16): "))
-    print(f"Resultat:  {canviar_base(valor, base_origen, base destí)}")
-
-
-
+# Programa Principal
+op = 1
+while op!=0:
+op = menu_principal()
+if op==1:
+# Calculadora decimal
+print("Estic passant per la calculadora decimal! \n")
+calculadora(menu_calculadora(),1)
+elif op==2:
+# Calculadora real
+print("Estic passant per la calculadora real! \n")
+calculadora(menu_calculadora(),2)
+elif op==3:
+# Canvis de base
+print("Estic passant per la calculadora de canvis de base! \n")
+canvis_de_base()
+else:
+print("Gràcies per utilitzar la meva calculadora, fins un altre dia! \n")
+op=0
