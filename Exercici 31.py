@@ -1,17 +1,36 @@
-any_actual = int(input("Introdueix l'any actual: "))
-persones = []
+"""
+Escriure un programa on donats l’any actual, i l’any de naixement i
+el nom de 4 persones, calculi els anys que farà cada un d’ells l’any
+actual i imprimeixi totes les dades tabulades per pantalla.
+"""
 
+def llegir(anya):
+    # Prec: Donada la data actual en format dd/mm/aaaa
+    # Post: Retorna una llista amb nom, data naixement i edat
+    l = list()
+    nom = "a"
+    while nom != "":
+        e = list()
+        nom = input("Nom: ")
+        if nom != "":
+            e.append(nom)
+            anyn = input("Format dd/mm/aaaa: ")
+            e.append(anyn)
+            edat = int(anya[len(anya)-4:]) - int(anyn[len(anyn)-4:])
+            mes = int(anya[3:5]) - int(anyn[3:5])
+            if mes < 0:
+                edat = edat - 1
+            elif mes == 0: # IMPORTANT: Només mirem el dia si estem al mateix mes!
+                dia = int(anya[:2]) - int(anyn[:2])
+                if dia < 0:
+                    edat = edat - 1
+            e.append(edat)
+            l.append(e)
+    return l
 
-for i in range(4):
-    print(f"\n--- Persona {i + 1} ---")
-    nom = input("Nom: ")
-    any_naixement = int(input("Any de naixement: "))
-    edat = any_actual - any_naixement
-    persones.append([nom, any_naixement, edat])
-
-
-print(f"\nAny actual {any_actual}")
-print("Nom\t\tData naixement\tAnys que farà aquest any")
-
-for p in persones:
-    print(f"{p[0]}\t\t{p[1]}\t\t{p[2]}")
+# Programa principal
+anya = input("Data actual (Format dd/mm/aaaa): ")
+l = llegir(anya)
+print("Nom \t Data naixement \t Anys que té")
+for e in l:
+    print("{} \t {} \t\t {}".format(e[0], e[1], e[2]))
